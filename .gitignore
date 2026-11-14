@@ -1,0 +1,5 @@
+# Freebuff project marker and local editor state
+.freebuff/
+.DS_Store
+Thumbs.db
+*.tmp

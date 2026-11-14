@@ -1,0 +1,81 @@
+# NAFA MVP Backlog
+
+## EPIC-AUTH — Identity
+- AUTH-001 Account registration
+- AUTH-002 Login/session
+- AUTH-003 Role/authorization integration
+- AUTH-004 Secure token handling
+- AUTH-005 Sensitive-account MFA capability
+
+## EPIC-USER — Users
+- USER-001 User profile
+- USER-002 Preferences
+- USER-003 Address/location handling
+
+## EPIC-PROV — Providers
+- PROV-001 Provider profile
+- PROV-002 Skills/categories
+- PROV-003 Availability
+- PROV-004 Verification state
+
+## EPIC-CAT — Catalog
+- CAT-001 Categories
+- CAT-002 Services
+- CAT-003 Pricing rules baseline
+
+## EPIC-SEARCH — Search
+- SEARCH-001 Category search
+- SEARCH-002 Proximity filtering
+- SEARCH-003 Availability filtering
+- SEARCH-004 Trust/reputation filtering
+
+## EPIC-BOOK — Booking
+- BOOK-001 Service request
+- BOOK-002 Provider acceptance
+- BOOK-003 Booking lifecycle
+- BOOK-004 Completion validation
+
+## EPIC-PAY — Payment
+- PAY-001 Payment entity/state machine
+- PAY-002 Payment initiation
+- PAY-003 Provider callback
+- PAY-004 Server-side verification
+- PAY-005 Idempotency
+- PAY-006 Provider adapter boundary
+
+## EPIC-ESC — Escrow
+- ESC-001 Create escrow
+- ESC-002 Release escrow
+- ESC-003 Freeze on dispute
+- ESC-004 Refund path
+
+## EPIC-TRUST — Trust
+- TRUST-001 Trust event model
+- TRUST-002 Trust rule model
+- TRUST-003 Trust score versioning
+- TRUST-004 Trust update workflow
+
+## EPIC-REV — Reviews
+- REV-001 Eligible review
+- REV-002 Review creation
+- REV-003 Moderation/anti-abuse
+
+## EPIC-DISP — Disputes
+- DISP-001 Open dispute
+- DISP-002 Evidence
+- DISP-003 Decision workflow
+- DISP-004 Financial outcome
+
+## EPIC-NOTIF — Notifications
+- NOTIF-001 Push notifications
+- NOTIF-002 Notification preferences
+
+## EPIC-ADMIN — Administration
+- ADMIN-001 Provider/user moderation
+- ADMIN-002 Verification management
+- ADMIN-003 Dispute management
+- ADMIN-004 Payment/audit inspection
+
+## EPIC-AUDIT — Audit
+- AUDIT-001 Critical operation audit
+- AUDIT-002 Security events

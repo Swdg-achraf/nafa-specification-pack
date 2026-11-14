@@ -1,0 +1,8 @@
+{
+  "pack_version": "1.1",
+  "source_pack": "NAFA_Engineering_Specification_Pack_v1.0.zip",
+  "generated_on": "2026-11-09",
+  "purpose": "Coding-agent engineering specification for NAFA backend initialization and incremental implementation",
+  "status": "approved-engineering-baseline",
+  "change_policy": "Preserve approved product rules and existing architecture decisions; changes are documented in CHANGELOG_v1.1.md"
+}
