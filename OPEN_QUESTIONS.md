@@ -16,7 +16,7 @@ Only unresolved decisions belong here. A coding agent must not invent answers. S
 | Q-010 | Messaging | Is in-app realtime messaging included in MVP or deferred? | OPEN | Messaging implementation scope |
 | Q-011 | Search | Is PostgreSQL/PostGIS sufficient for MVP search, or is a dedicated search engine required? | OPEN | Search implementation; start with PostgreSQL unless evidence requires otherwise |
 | Q-012 | Administration | What exact admin roles and approval permissions are required at launch? | OPEN | Administration / authorization matrix |
-| Q-013 | Data model | **DECIDED 2026-11-12.** `nafa/db/schema/nafa_postgresql_schema_v1_corrige.sql` is the governing Data Model V1 / PostgreSQL Schema V1, APPROVED v1.0 (36 tables, 13 enums, 17 triggers, 102 indexes, amendments A1–A8 applied), recorded in ADR-015. Original question:  **Decision requested:** which artifact governs module tables — (A) an owner-supplied external Data Model V1 / PostgreSQL Schema V1, (B) a Data Model V1 authored in this pack and approved slice by slice, (C) per-story tables with no global model, or (D) defer until Q-001…Q-012 close? Recommendation and acceptance criteria: `docs/04-data/q-013-data-model-v1-decision.md`. A concrete proposal (**D-013**, adopting `nafa/db/schema/nafa_postgresql_schema_v1_corrige.sql` with amendments A1–A8) is ready for approval in §9 of that brief. | OPEN | All module table migrations; TASK-BE-004 deliberately created no domain table. Seven modules could be modeled now without inventing rules (see §6 of the brief) |
+| Q-013 | Data model | **DECIDED 2026-11-12.** `nafa/db/schema/nafa_postgresql_schema_v1_corrige.sql` is the governing Data Model V1 / PostgreSQL Schema V1, APPROVED v1.0 (36 tables, 13 enums, 17 triggers, 102 indexes, amendments A1–A8 applied), recorded in ADR-015. Original question:  **Decision requested:** which artifact governs module tables — (A) an owner-supplied external Data Model V1 / PostgreSQL Schema V1, (B) a Data Model V1 authored in this pack and approved slice by slice, (C) per-story tables with no global model, or (D) defer until Q-001…Q-012 close? Recommendation and acceptance criteria: `docs/04-data/q-013-data-model-v1-decision.md`. A concrete proposal (**D-013**, adopting `nafa/db/schema/nafa_postgresql_schema_v1_corrige.sql` with amendments A1–A8) is ready for approval in §9 of that brief. | **DECIDED** (status cell corrected 2026-11-16: it still read `OPEN` while §9.3 step 3 and ADR-015 recorded the acceptance) | All module table migrations; TASK-BE-004 deliberately created no domain table. Seven modules could be modeled now without inventing rules (see §6 of the brief) |
 | Q-014 | Data model / Identity | Which identity attributes are authoritative in PostgreSQL versus Keycloak (credentials, sessions, MFA), and is a local `Session` table needed at all? Recommended: Keycloak owns authentication state, PostgreSQL owns business identity, no local session/role tables, Keycloak-first account creation with compensation (`docs/04-data/q-013-data-model-v1-decision.md` §10). | DECIDED (2026-11-12) | Decision: Keycloak owns authentication state (credentials, sessions, MFA, realm roles); PostgreSQL owns business identity (`users.id`, `idp_subject`, `status`, contact copies, KYC evidence). No local `Session`/`Role`/`UserIdentity` tables; contact copies are write-through from validated claims and not editable through the API; `users.status` is enforced on every protected use case; unknown `sub` fails closed. Account creation is Keycloak-first with compensation. Recorded in Q-013 §10. **Unblocks:** the `users` table (`idp_subject`, `status`) as the first migratable slice, plus JWT-to-row resolution and suspension enforcement for AUTH-001/002. **Still blocked by other questions:** KYC level (Q-003), admin role matrix (Q-012), MFA policy (AUTH-005) |
 
 ## Q-013 — how the decision is taken
@@ -37,3 +37,31 @@ Nothing in the brief authorizes writing a migration: `hibernate.ddl-auto: valida
 - Smoke and Integrity checks already completed are accepted. Do not create a standalone PostgreSQL Test Suite V1 now; integrate focused tests progressively with backend development.
 - Dispute Engine V1 is AI-assisted; human validation remains for unclear/complex cases. Do not implement autonomous final adjudication without an explicit approved policy.
 - NO_SHOW evidence handling follows the previously validated option B. Consult the approved dispute requirements before changing it.
+
+## What each question blocks, and when an answer is needed (P0-06)
+
+Added 2026-11-16. The `Impact` column says what breaks; this table says which plan tasks stop
+there and the latest point at which the answer is useful. Dates are derived from the dependency
+order of `NAFA_plan_mise_en_oeuvre.xlsx`, not invented commitments.
+
+| ID | Blocks these tasks | Answer needed before |
+|---|---|---|
+| Q-001 | P7-03, P7-04, P7-05 | starting any payment initiation work |
+| Q-002 | P7-07, P7-08, P7-09, P7-10 | starting escrow |
+| Q-003 | P3-07 (evidence collection only), P9-04 | onboarding a real provider |
+| Q-004 | P9-04, retention/anonymisation policy | any production launch |
+| Q-005 | P5-04 (threshold value), P8-01 (weights) | enabling the reputation filter |
+| Q-006 | P7-09, P8-03, P8-04 | opening the first dispute |
+| Q-007 | P3-03 (commission part only), P7-10 | computing a payout or a refund |
+| Q-008 | P9-03, P11-03 | provisioning a production environment |
+| Q-009 | P9-02, P9-06 | proving a restore, setting load budgets |
+| Q-010 | P6-05 (realtime channel), messaging scope | planning the booking notifications |
+| Q-011 | P4-08, P5-02 | building the proximity search |
+| Q-012 | P10-03, admin authorization matrix | opening the admin console |
+| Q-013 | — (decided) | — |
+| Q-014 | — (decided) | — |
+
+Note on Q-014: it is the **Keycloak / PostgreSQL identity split**, not the commission. The
+commission *representation* is amendment A3 of Q-013 (§9.4–§9.5): nullable snapshot columns on
+`bookings` plus the financial ledger. The plan spreadsheets label Q-014 as "Commission / ledger",
+which is a labelling error to correct there, not a second decision to take.
