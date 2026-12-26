@@ -35,7 +35,11 @@ All recommendations are adopted:
   legal-basis wording.
 - **Legal note — commissioned:** a Burkina Faso legal note is the written answer to Q-004 and a
   production-launch gate; it must confirm the entry-into-force calendar, the ARCOD procedure and
-  every point marked "to confirm" in this brief.
+  every point marked "to confirm" in this brief. It must also cover the **tax and invoicing
+  treatment of the NAFA commission** (Q-007, decided 2026-12-26: the provider pays, 10 % global
+  default with an optional per-category override; `commission_amount` is the total kept by NAFA,
+  taxes included if any — VAT rate, invoice issuer and accounting entries for the commission and
+  for refunds to confirm).
 - Nothing here is legal advice: the brief compiles public sources dated 2026-12-26; counsel
   confirms before launch.
 

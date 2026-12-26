@@ -21,7 +21,7 @@
 ## EPIC-CAT — Catalog
 - CAT-001 Categories
 - CAT-002 Services
-- CAT-003 Pricing rules baseline
+- CAT-003 Pricing rules baseline — commission is not stored on price rules; a per-category override (Q-007, decided 2026-12-26) needs a schema decision when CAT-001 lands
 
 ## EPIC-SEARCH — Search
 - SEARCH-001 Category search
@@ -45,9 +45,9 @@
 
 ## EPIC-ESC — Escrow
 - ESC-001 Create escrow — `HELD` only when the holder confirms the funds are held for that booking (one dedicated NAFA escrow account per payment operator, held by a licensed actor under a written convention); one escrow per booking, duplicate creation prevented, audit event (Q-002, decided 2026-12-26)
-- ESC-002 Release escrow — release on NAFA's authenticated instruction through the holder; amount from the booking snapshot; commission + payout ledger entries; idempotent (Q-002; rate Q-007)
+- ESC-002 Release escrow — release on NAFA's authenticated instruction through the holder; amount from the booking snapshot; commission + payout ledger entries; idempotent (Q-002; commission Q-007, decided 2026-12-26: provider pays, 10 % global default with an optional per-category override, snapshotted at booking creation, collected at release — holder pays provider the net `provider_payout_amount` and NAFA the commission; rounded to the nearest franc, half up, no minimum; without escrow the collection route stays to settle)
 - ESC-003 Freeze on dispute — `HELD` → `FROZEN` when a dispute opens; the release instruction is blocked while frozen; no `FROZEN → RELEASED` without a recorded decision (Q-002, Q-006)
-- ESC-004 Refund path — refund follows the holder's rules (a new payout where the original Mobile Money payment is irrevocable); ledger entries from the dispute decision; commission refund policy Q-007 (Q-002, Q-006, Q-007)
+- ESC-004 Refund path — refund follows the holder's rules (a new payout where the original Mobile Money payment is irrevocable); ledger entries from the dispute decision; commission refund policy Q-007 (decided 2026-12-26): full refund ⇒ 0 commission, `PROVIDER_FAVORED` keeps it, any non-zero partial payment (PARTIAL) keeps the commission in full as snapshotted — no prorating; reverse ledger entries only, never an edit of the snapshot; a partial refund larger than the payout and operator/holder fees on refunds stay to settle (Q-002, Q-006, Q-007)
 
 ## EPIC-TRUST — Trust
 - TRUST-001 Trust event model

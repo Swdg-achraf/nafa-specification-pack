@@ -1,6 +1,9 @@
 # Q-007 — initial commission model, calculation and collection moment, refund treatment: decision brief
 
-**Status:** OPEN — decision brief dated 2026-12-26; the owner's answer moves it to DECIDED. This brief is not legal advice.
+**Status:** DECIDED 2026-12-26 — recommendations adopted on payer (A), rate (A, 10 %),
+calculation and collection (A) and housekeeping; the refund treatment of a non-zero payment is
+option B (commission kept in full); a full refund earns zero commission; see §0. This brief is
+not legal advice.
 **Owner:** product owner, with accounting/legal input.
 **Bounded by:** Q-013 §9.5 / amendment **A3** (representation decided 2026-11-12: nullable
 commission snapshot on `bookings` + ledger), Q-001 (payment provider: one aggregator, fees
@@ -8,6 +11,55 @@ commission snapshot on `bookings` + ledger), Q-001 (payment provider: one aggreg
 holder confirmation, a refund is a new payout), Q-004 (legal note, entity, taxes to confirm),
 Q-006 (dispute outcome `CLIENT_FAVORED` / `PROVIDER_FAVORED` / `PARTIAL` — open), Q-003 (KYC —
 decided), CAT-003 (`pricing_rules`), ESC-002 / ESC-004, P3-03 and P7-10.
+
+---
+
+## 0. Outcome — DECIDED 2026-12-26
+
+The owner adopted the recommendations on who pays, the rate, the calculation and collection
+moment, and the housekeeping rules, and chose **option B** for the refund treatment of a
+non-zero payment:
+
+- **Who pays — option A:** the **provider**. The client pays the displayed price
+  (`agreed_amount`); the commission is deducted from the provider's payout
+  (`provider_payout_amount = agreed_amount − commission_amount`).
+- **Rate model — option A:** one **global default rate of 10 %** (`0.1000`), with an
+  **optional per-category override**; no provider-specific rate and no volume tiers in the MVP.
+  The rate is stored as a ratio on the booking snapshot; a new rate applies only to bookings
+  created after its effective date, with written notice to providers (30 days).
+- **Calculation and collection — option A:** the commission is **calculated and snapshotted at
+  booking creation** (offer accepted → booking), before payment; it is **collected at
+  release**: the holder pays the provider the net `provider_payout_amount` and NAFA the
+  commission (`NAFA_COMMISSION_REVENUE`), with ledger entries posted in the same transaction
+  as the release. A failed payment or a cancelled booking creates no revenue. **Without an
+  escrow (the Q-002 fallback), the collection route is not settled by this answer** (the brief
+  proposed a monthly invoice; to settle with the Q-001 / Q-002 contract terms).
+- **Refund treatment — full refund earns zero commission; non-zero payment keeps the
+  commission in full (option B):**
+  - cancelled before any service (client cancels in time, provider cancels, provider no-show)
+    or dispute `CLIENT_FAVORED`: **full refund of `agreed_amount`; NAFA earns 0 commission**;
+  - dispute `PROVIDER_FAVORED`: no refund; the provider gets `provider_payout_amount`; NAFA
+    keeps the commission;
+  - dispute `PARTIAL` (client refunded `R`, provider keeps `agreed_amount − R`, non-zero):
+    **the commission is kept in full** as snapshotted at booking — no prorating;
+  - refunds are **reverse ledger entries** derived from the dispute decision (ESC-004); they
+    never edit the booking snapshot;
+  - **left to settle in ESC-004:** a partial refund that leaves the provider less than the
+    full commission (how the shortfall is borne) is not covered by this answer;
+  - **operator / holder fees on a refund:** not settled by this answer (the brief recommended
+    NAFA's cost); to confirm with the Q-001 / Q-002 contract terms.
+- **Housekeeping:** commission rounded to the nearest currency unit (XOF: nearest franc, half
+  up); `provider_payout_amount = agreed_amount − commission_amount`; no minimum fee;
+  `commission_amount` is the total amount kept by NAFA, tax included if any (VAT and invoicing
+  treatment added to the Q-004 legal note).
+- **Schema:** no change to v1.2. The booking snapshot stays the representation (A3). The
+  optional per-category override has **no storage in the artifact**: the comment on
+  `pricing_rules` states that commission is not stored on price rules (A3). A future schema
+  decision (v1.3) fixes where the rate configuration lives (a category attribute or a
+  `commission_rules` table) when `CAT-001` lands; payout code keeps failing closed on NULL
+  snapshot columns until a rate source is configured.
+
+The rest of this brief is kept as the record of what was weighed.
 
 ---
 
