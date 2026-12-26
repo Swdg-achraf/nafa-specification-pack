@@ -27,6 +27,15 @@ transport. Q-015 and Q-018 were decided the same day; Q-015 was revised later th
 - case-scoping, audit of each access and notification of both parties are implementation
   requirements of that decision, not decisions of their own.
 
+## Attachments (Q-017, decided 2026-12-26)
+- **no attachments in the MVP**: a message carries no file, the thread stays text-only (ADR-017
+  decision 6);
+- reopening conditions are recorded in `q-017-attachments-decision.md` §0: moderation answered
+  (Q-005, Q-012), legal answer (Q-004), object storage provisioned — ideally shared with dispute
+  evidence (`DISP-001/002`);
+- the brief keeps the ready-made images-only rule set for that later slice; no `attachment` table
+  and no upload endpoint are part of schema v1.2.
+
 ## Transport
 `adr/ADR-017-realtime-messaging.md` — **ACCEPTED** 2026-12-26 (proposed and revised after Q-015 on
 2026-11-16). The WebSocket channel, handshake authentication, Redis-as-signals-only,
@@ -37,8 +46,7 @@ hold and the client retention.
 ## Still open
 - **Q-016** — who may open a conversation and whether the other party can refuse it.
   Decision brief: `q-016-conversation-lifecycle-decision.md`.
-- **Q-017** — whether attachments are allowed, and their limits.
 
 Decision records: `q-010-messaging-scope-decision.md`,
-`q-015-q-018-retention-and-disclosure-decision.md`, `q-022-digest-retention-decision.md` and
-`q-016-conversation-lifecycle-decision.md` in this directory.
+`q-015-q-018-retention-and-disclosure-decision.md`, `q-022-digest-retention-decision.md`,
+`q-016-conversation-lifecycle-decision.md` and `q-017-attachments-decision.md` in this directory.

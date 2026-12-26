@@ -80,6 +80,7 @@
 - MESSAGING-007 Dispute-only access for support and administrators (Q-018)
 - MESSAGING-009 Per-message digest and verification endpoint, integrity only; digest kept 12 months after the purge, suspended while a dispute is open, kept until that deadline on account deletion; `unknown`, never `mismatch`, for a deleted digest (ADR-017 decision 9; Q-022)
 - MESSAGING-008 Recovery while the server copy lives, nothing after the purge (Q-019 closed)
+- Attachments: **out of the MVP** — text only, no file in a thread (Q-017, decided 2026-12-26; ADR-017 decision 6). No story until the reopening conditions are met (`docs/06-features/messaging/q-017-attachments-decision.md` §0)
 
 ## EPIC-ADMIN — Administration
 - ADMIN-001 Provider/user moderation
