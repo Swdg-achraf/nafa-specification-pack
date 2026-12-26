@@ -44,10 +44,10 @@
 - PAY-006 Provider adapter boundary
 
 ## EPIC-ESC — Escrow
-- ESC-001 Create escrow
-- ESC-002 Release escrow
-- ESC-003 Freeze on dispute
-- ESC-004 Refund path
+- ESC-001 Create escrow — `HELD` only when the holder confirms the funds are held for that booking (one dedicated NAFA escrow account per payment operator, held by a licensed actor under a written convention); one escrow per booking, duplicate creation prevented, audit event (Q-002, decided 2026-12-26)
+- ESC-002 Release escrow — release on NAFA's authenticated instruction through the holder; amount from the booking snapshot; commission + payout ledger entries; idempotent (Q-002; rate Q-007)
+- ESC-003 Freeze on dispute — `HELD` → `FROZEN` when a dispute opens; the release instruction is blocked while frozen; no `FROZEN → RELEASED` without a recorded decision (Q-002, Q-006)
+- ESC-004 Refund path — refund follows the holder's rules (a new payout where the original Mobile Money payment is irrevocable); ledger entries from the dispute decision; commission refund policy Q-007 (Q-002, Q-006, Q-007)
 
 ## EPIC-TRUST — Trust
 - TRUST-001 Trust event model

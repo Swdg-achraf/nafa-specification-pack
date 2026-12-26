@@ -67,6 +67,10 @@ PENDING → HELD → RELEASE_PENDING → RELEASED
             └→ FROZEN (dispute) → RELEASE_PENDING | REFUND_PENDING
 ```
 
+`HELD` means the funds are **confirmed held by the holder** (Q-002, decided 2026-12-26: one
+dedicated NAFA escrow account per payment operator, held by a licensed actor under a written
+convention); a mere payment success does not set `HELD`.
+
 `FROZEN` is mandatory when a dispute opens on the booking. Every transition writes a
 `financial_operations` row, balanced `financial_ledger_entries`, a `domain_events` row and an
 `outbox_events` row inside one transaction.

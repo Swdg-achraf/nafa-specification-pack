@@ -10,6 +10,10 @@ idempotent and auditable. Provider callbacks require verification.
 - **shortlist for written quotes and sandbox:** **pawaPay**, **CinetPay or PayDunya**, **InTouch
   Burkina (direct or via Hub2)**; one signed for the MVP, a second kept as fallback;
 - **no contract before launch:** no live provider, test adapter only;
-- the signed contract is a launch gate, after the Q-004 entity decision. Custody of funds is
-  **Q-002** (open); the commission model is **Q-007** (open). Record:
-  `q-001-payment-provider-decision.md`.
+- **custody (Q-002, decided 2026-12-26):** one dedicated NAFA escrow account per payment operator
+  (Orange Money, Moov Money, Wave where available), held by a licensed actor (bank or licensed
+  payment institution) under a written convention; `HELD` only on the holder's confirmation; no
+  escrow claim if no written mechanism is confirmed before launch;
+- the signed contract is a launch gate, after the Q-004 entity decision. The commission model is
+  **Q-007** (open). Record: `q-001-payment-provider-decision.md` and
+  `../escrow/q-002-escrow-mechanism-decision.md`.
