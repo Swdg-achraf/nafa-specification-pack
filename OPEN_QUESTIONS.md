@@ -49,8 +49,11 @@ Nothing in the brief authorizes writing a migration: `hibernate.ddl-auto: valida
 ## What each question blocks, and when an answer is needed (P0-06)
 
 Added 2026-11-16. The `Impact` column says what breaks; this table says which plan tasks stop
-there and the latest point at which the answer is useful. Dates are derived from the dependency
-order of `NAFA_plan_mise_en_oeuvre.xlsx`, not invented commitments.
+there and the latest point at which the answer is useful. Deadlines are derived from the
+dependency order of `NAFA_plan_mise_en_oeuvre.xlsx`, not invented commitments.
+
+**Updated 2026-12-26 (P0-06):** the owner validated the answer deadline of each of the five
+open questions; "answer needed before" names the first plan tasks that need it.
 
 | ID | Blocks these tasks | Answer needed before |
 |---|---|---|
@@ -58,13 +61,13 @@ order of `NAFA_plan_mise_en_oeuvre.xlsx`, not invented commitments.
 | Q-002 | — (decided; no live money until the holder's written terms and counsel validation) | — |
 | Q-003 | — (decided; no provider is bookable before L1 verification, and the eKYC contract is a launch gate) | — |
 | Q-004 | — (decided; the legal note and the nine controls are launch gates) | — |
-| Q-005 | P5-04 (threshold value), P8-01 (weights) | enabling the reputation filter |
-| Q-006 | P7-09, P8-03, P8-04 | opening the first dispute |
+| Q-005 | P5-04 (threshold value), P8-01 (weights) | before P5-04 and P8-01 (reputation filter, Trust Score V1) |
+| Q-006 | P7-09, P8-03, P8-04 | before P7-09 and P8-03 (escrow freeze, dispute handling) |
 | Q-007 | — (decided; the per-category override still needs a schema decision when CAT-001 lands) | — |
-| Q-008 | P9-03, P11-03 | provisioning a production environment |
-| Q-009 | P9-02, P9-06 | proving a restore, setting load budgets |
+| Q-008 | P9-03, P11-03 | before P9-03 (production hosting and infrastructure as code) |
+| Q-009 | P9-02, P9-06 | before P9-02 and P9-06 (restore proof, load budgets) |
 | Q-011 | — (decided: PostgreSQL + PostGIS, no dedicated engine in the MVP) | — |
-| Q-012 | P10-03, admin authorization matrix | opening the admin console |
+| Q-012 | P10-03, admin authorization matrix | before P10-03 (admin console) |
 | Q-013 | — (decided) | — |
 | Q-014 | — (decided) | — |
 | Q-015 | — (decided) | — |
