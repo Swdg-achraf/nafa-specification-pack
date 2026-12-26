@@ -98,8 +98,9 @@ Governing framework: Burkina Faso law 037-2026/ALP and ARCOD. The nine controls 
 - Legal note (Burkina Faso counsel) — commissioned, production-launch gate
 
 ## EPIC-ADMIN — Administration
+First admin client (ADR-018, 2026-12-26): minimal web admin first, then mobile; first screen = provider verification queue (ADMIN-002) + categories (CAT-001); disputes, payments and the full console (P10-03) stay out of scope until Q-006 / Q-012 / P8-03.
 - ADMIN-001 Provider/user moderation
-- ADMIN-002 Verification management
+- ADMIN-002 Verification management — first admin screen: list providers awaiting verification, approve/refuse with audit trail (Q-003, ADR-018)
 - ADMIN-003 Dispute management
 - ADMIN-004 Payment/audit inspection
 
