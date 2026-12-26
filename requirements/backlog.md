@@ -62,13 +62,24 @@
 
 ## EPIC-DISP — Disputes
 - DISP-001 Open dispute
-- DISP-002 Evidence
+- DISP-002 Evidence (message threads as evidence: Q-018, snapshot rule in the Q-015/Q-018 brief)
 - DISP-003 Decision workflow
 - DISP-004 Financial outcome
 
 ## EPIC-NOTIF — Notifications
 - NOTIF-001 Push notifications
 - NOTIF-002 Notification preferences
+
+## EPIC-MESSAGING — Messaging (in MVP by Q-010; storage by Q-015, both 2026-11-16)
+- MESSAGING-001 Conversation per booking
+- MESSAGING-002 Send and list messages
+- MESSAGING-003 Realtime delivery channel (ADR-017)
+- MESSAGING-004 Report and block
+- MESSAGING-005 Server copy purged 60 days after the booking's terminal state, suspended while a dispute is open; payload nulled, row and digest kept (Q-015, Q-021)
+- MESSAGING-006 Client copy: encrypted at rest, server-issued key, user-chosen retention — default no expiry, "never" available, clock from the last message (Q-015, Q-020)
+- MESSAGING-007 Dispute-only access for support and administrators (Q-018)
+- MESSAGING-009 Per-message digest and verification endpoint, integrity only (ADR-017 decision 9; retention: Q-022)
+- MESSAGING-008 Recovery while the server copy lives, nothing after the purge (Q-019 closed)
 
 ## EPIC-ADMIN — Administration
 - ADMIN-001 Provider/user moderation

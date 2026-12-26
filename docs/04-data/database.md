@@ -27,3 +27,14 @@ Payment and escrow records must preserve provider reference, idempotency key, am
 ## Data lifecycle
 
 Define retention/deletion/anonymization rules before production launch, especially for identity, location, message attachments, dispute evidence and audit data. Relevant compliance decisions remain in OPEN_QUESTIONS.
+
+Messages are stored on **both** sides (Q-015, revised 2026-11-16): `conversation` and `message` tables
+in the server schema, plus an encrypted copy on the device whose key is issued by the application
+server. The server deletes its copy **60 days after the booking reaches a terminal state**
+(`purge_after`), which is therefore the longest a late dispute can rely on it; an **open dispute
+suspends the purge until it is resolved** (Q-021). The purge does **not** delete the row: it sets
+`body` to NULL and `purged_at`, and keeps `body_digest` and `digest_key_version`, so a copy a party
+holds can still be verified. How long those rows are kept is Q-022. Dispute access is limited to an
+open case (Q-018). Details:
+`../06-features/messaging/q-015-q-018-retention-and-disclosure-decision.md`. The legal floors and
+periods stay with Q-004.
