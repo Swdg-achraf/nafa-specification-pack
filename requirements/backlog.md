@@ -24,10 +24,11 @@
 - CAT-003 Pricing rules baseline — commission is not stored on price rules; a per-category override (Q-007, decided 2026-12-26) needs a schema decision when CAT-001 lands
 
 ## EPIC-SEARCH — Search
-- SEARCH-001 Category search
-- SEARCH-002 Proximity filtering
-- SEARCH-003 Availability filtering
-- SEARCH-004 Trust/reputation filtering
+Search engine: PostgreSQL + PostGIS, no dedicated engine (Q-011, decided 2026-12-26); PostGIS enabled by migration in the search slice; no new table.
+- SEARCH-001 Category search — SQL filter over `provider_services` / `service_categories`
+- SEARCH-002 Proximity filtering — PostGIS `ST_DWithin` on an indexed geography point; radius is a query parameter, `provider_service_areas.radius_km` is the declared area (Q-011)
+- SEARCH-003 Availability filtering — SQL over `provider_availability`
+- SEARCH-004 Trust/reputation filtering — SQL over `provider_profiles.trust_score`; thresholds stay Q-005
 
 ## EPIC-BOOK — Booking
 - BOOK-001 Service request
