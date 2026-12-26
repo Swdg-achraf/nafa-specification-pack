@@ -90,6 +90,18 @@ An AI-assisted analysis may only *propose*; a `dispute_decisions` row records th
 (`actor_type` includes `AI_AGENT`, `SYSTEM`, `ADMIN`) so autonomous adjudication is always visible
 and auditable. Human validation for unclear/complex cases remains required (Q-006).
 
+## Provider verification — `verification_status`
+
+```text
+UNVERIFIED → PENDING → VERIFIED | REJECTED
+```
+
+No `UNVERIFIED → VERIFIED` jump without evidence (P3-07). Q-003 (decided 2026-12-26): one
+`provider_verifications` row per level asked — **L1 identity** for every provider before the first
+booking, **L2 licence/diploma** only for regulated categories, **L3 KYB** for registered
+businesses; a provider is bookable only when `VERIFIED` at the level the category requires. The
+reviewer is a NAFA admin for L2, L3 and exceptions; the eKYC vendor result feeds L1.
+
 ## Financial operation — `financial_operation_status`
 
 ```text

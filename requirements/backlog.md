@@ -16,7 +16,7 @@
 - PROV-001 Provider profile
 - PROV-002 Skills/categories
 - PROV-003 Availability
-- PROV-004 Verification state
+- PROV-004 Verification state — level ladder per category (Q-003, decided 2026-12-26): L1 identity (document + liveness/screening) required for every provider before the first booking, L2 licence/diploma only for regulated categories, L3 KYB (RCCM, IFU, legal representative, address) for registered businesses, clients at phone + email only; a provider may edit a profile while `PENDING` but is not bookable until `VERIFIED` at the level the category requires; a category carries its required verification level and a regulated category cannot go live without its document type defined with counsel; verifier: eKYC vendor for L1 (covers CNIB and the new AES card) + NAFA admin for licences, business files and exceptions, manual NAFA review as fallback, vendor contract/processor terms/ARCOD transfer authorisation as launch gates; public badge + verification date, never a document or ID number; raw evidence image deleted after the decision (configured delay), result and audit trail kept in private object storage shared with dispute evidence
 
 ## EPIC-CAT — Catalog
 - CAT-001 Categories
