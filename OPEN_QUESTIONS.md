@@ -4,7 +4,7 @@ Only unresolved decisions belong here. A coding agent must not invent answers. S
 
 | ID | Area | Question still requiring a decision | Status | Impact |
 |---|---|---|---|---|
-| Q-001 | Payment | Which Mobile Money provider(s) are contractually available for the MVP? | OPEN | Provider adapter implementation |
+| Q-001 | Payment | Which Mobile Money provider(s) are contractually available for the MVP? | DECIDED 2026-12-26 — **rails: Orange Money + Moov Money**; **Wave also accepted if an aggregator offers it contractually for Burkina Faso** (not verified on 2026-12-26; otherwise added later behind the same adapter). **Access:** one aggregator covering the rails. **Shortlist for written quotes and sandbox:** pawaPay, CinetPay or PayDunya, InTouch Burkina (direct or via Hub2); sign one, keep a second as fallback. **If no contract before launch:** no live provider, test adapter only. Custody of funds is Q-002; the signed contract is a launch gate after the Q-004 entity decision. Record: `docs/06-features/payment/q-001-payment-provider-decision.md` | PAY-002/003/004 unblocked; the signed provider contract is a launch gate; escrow custody stays Q-002 |
 | Q-002 | Payment / Escrow | What exact escrow/fund-holding mechanism is legally and contractually supported by the selected provider(s)? | OPEN | Live money movement and escrow activation |
 | Q-003 | Compliance | What KYC/KYB level is required for each provider category and which party performs verification? | OPEN | Identity / Providers / Trust |
 | Q-004 | Compliance | Which Burkina Faso regulatory and privacy obligations apply to NAFA's operating entity and data flows? | DECIDED 2026-12-26 — governing framework: **law 037-2026/ALP and ARCOD** (replacing law 001-2021/AN and the CIL). **Entity (C):** build entity-neutral, decide with counsel before launch. **Hosting (A):** abroad allowed, with **ARCOD prior authorisation** for the transfer as a launch gate; no sensitive or identifying health data abroad. **Retention (A):** the pack's numbers confirmed as configured defaults pending the legal note (thread 24 months after the last message; purge at `booking_terminal_at + 60 days` with dispute hold; digest 12 months after purge; access audit ≥ 12 months; account deletion AUTH-001 option A, anonymisation + `phone_hash` as target once counsel confirms). **Controls (A):** the nine controls are launch gates of the MVP. **Legal note: commissioned** (launch gate). Record: `docs/04-data/q-004-regulatory-privacy-decision.md` | Data governance / production launch; the legal note and the nine controls are launch gates |
@@ -54,7 +54,7 @@ order of `NAFA_plan_mise_en_oeuvre.xlsx`, not invented commitments.
 
 | ID | Blocks these tasks | Answer needed before |
 |---|---|---|
-| Q-001 | P7-03, P7-04, P7-05 | starting any payment initiation work |
+| Q-001 | — (decided; the signed provider contract is a launch gate) | — |
 | Q-002 | P7-07, P7-08, P7-09, P7-10 | starting escrow |
 | Q-003 | P3-07 (evidence collection only), P9-04 | onboarding a real provider |
 | Q-004 | — (decided; the legal note and the nine controls are launch gates) | — |

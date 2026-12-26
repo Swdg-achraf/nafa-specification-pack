@@ -37,9 +37,9 @@
 
 ## EPIC-PAY — Payment
 - PAY-001 Payment entity/state machine
-- PAY-002 Payment initiation
-- PAY-003 Provider callback
-- PAY-004 Server-side verification
+- PAY-002 Payment initiation — through the PAY-006 adapter, amount re-read from the booking, idempotency key, tested in sandbox (Q-001, decided 2026-12-26: Orange Money + Moov Money, Wave if an aggregator offers it for Burkina; shortlist pawaPay / CinetPay or PayDunya / InTouch (direct or Hub2))
+- PAY-003 Provider callback — signature verified, duplicate-safe, reconciled with server state; provider-specific criteria set by the signed contract (Q-001)
+- PAY-004 Server-side verification — server queries the provider before any state transition; amount and currency compared; never a success inferred from the client or a bare HTTP 200 (Q-001)
 - PAY-005 Idempotency
 - PAY-006 Provider adapter boundary
 
