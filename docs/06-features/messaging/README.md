@@ -27,6 +27,20 @@ transport. Q-015 and Q-018 were decided the same day; Q-015 was revised later th
 - case-scoping, audit of each access and notification of both parties are implementation
   requirements of that decision, not decisions of their own.
 
+## Conversation lifecycle (Q-016, decided 2026-12-26)
+- **one conversation per booking**, created lazily at the first message; no conversation without a
+  booking; membership is derived from the booking (ADR-017 decision 4);
+- **both parties** may write first, from `PENDING_PAYMENT`;
+- **no decline mechanism** — ignoring or **block** (ADR-017 decision 7) is the only refusal;
+- **no manual close** — writes are allowed while the booking is not terminal; at `COMPLETED`,
+  `AUTO_COMPLETED` or `CANCELLED` the thread is **read-only** for both parties until the purge, and
+  a write is refused (for example `409`, not `403`); a party who wants the thread off their device
+  uses the client retention of Q-020;
+- `DISPUTED` is **not** a terminal state: the thread stays writable while a dispute is open,
+  visible to support under Q-018 and protected from the purge by Q-021;
+- the read-only rule is derived from `bookings.status` at send time in the transaction that checks
+  membership; no stored flag and no extra column in schema v1.2.
+
 ## Attachments (Q-017, decided 2026-12-26)
 - **no attachments in the MVP**: a message carries no file, the thread stays text-only (ADR-017
   decision 6);
@@ -44,8 +58,9 @@ digest (decision 9, retention by Q-022) hold; decision 8 now carries the 60-day 
 hold and the client retention.
 
 ## Still open
-- **Q-016** — who may open a conversation and whether the other party can refuse it.
-  Decision brief: `q-016-conversation-lifecycle-decision.md`.
+No messaging question remains open. Questions decided elsewhere still bound the module: the legal
+floor and periods (**Q-004**, decision brief `docs/04-data/q-004-regulatory-privacy-decision.md`),
+the moderation policy (**Q-005**, **Q-012**) and the dispute evidence policy (**Q-006**).
 
 Decision records: `q-010-messaging-scope-decision.md`,
 `q-015-q-018-retention-and-disclosure-decision.md`, `q-022-digest-retention-decision.md`,

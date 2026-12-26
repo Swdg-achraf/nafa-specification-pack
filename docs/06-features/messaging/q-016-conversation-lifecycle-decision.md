@@ -1,10 +1,33 @@
 # Q-016 — who may open a conversation, and can the other party refuse or close it: decision brief
 
-**Status:** DECISION REQUESTED — 2026-12-26 (this brief is not a decision)
+**Status:** DECIDED 2026-12-26 — option **A** is adopted on all four points; see §0.
 **Owner:** product owner.
 **Bounded by:** ADR-017 (accepted 2026-12-26: one conversation derived from the booking, report and
 block in the same slice), Q-010 (messaging in the MVP, text first), Q-015 and Q-021 (the 60-day
 purge and its hold), Q-020 (client retention), Q-018 (dispute visibility).
+
+---
+
+## 0. Outcome — DECIDED 2026-12-26
+
+Option **A** is adopted on the four points:
+
+- **Opening — A:** one conversation per booking, created lazily at the first message; **both
+  parties** may write first, from `PENDING_PAYMENT`. No conversation without a booking.
+- **Decline — A:** **no decline mechanism**. Ignoring or **block** (ADR-017 decision 7) is the only
+  refusal.
+- **Close — A:** **no manual close**. Writes are allowed while the booking is not terminal; at
+  `COMPLETED`, `AUTO_COMPLETED` or `CANCELLED` the thread becomes **read-only** for both parties
+  until the purge, and a write is refused (for example `409`, not `403`). A party who wants the
+  thread off their device uses Q-020's client retention.
+- **Open dispute — A:** `DISPUTED` is not a terminal state; the thread **stays writable** while a
+  dispute is open, visible to support under Q-018 and protected from the purge by Q-021.
+- **Engineering shapes that follow:** membership is derived from the booking (ADR-017 decision 4);
+  the read-only rule is derived from `bookings.status` at send time in the same transaction that
+  checks membership (ADR-017 decision 1), not a stored flag; schema v1.2 (`conversation`, `message`)
+  needs **no extra column** for this rule.
+
+The rest of this brief is kept as the record of what was weighed.
 
 ---
 

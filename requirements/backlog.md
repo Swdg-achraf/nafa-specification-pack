@@ -71,8 +71,8 @@
 - NOTIF-002 Notification preferences
 
 ## EPIC-MESSAGING — Messaging (in MVP by Q-010; storage by Q-015, both 2026-11-16)
-- MESSAGING-001 Conversation per booking
-- MESSAGING-002 Send and list messages
+- MESSAGING-001 Conversation per booking — one thread per booking, created lazily at the first message, membership derived from the booking (ADR-017 decision 4; Q-016, decided 2026-12-26)
+- MESSAGING-002 Send and list messages — both parties may write first from `PENDING_PAYMENT`; no decline (ignore or block); no manual close; read-only at `COMPLETED`, `AUTO_COMPLETED`, `CANCELLED`, write refused with `409`; `DISPUTED` is not terminal (Q-016, decided 2026-12-26)
 - MESSAGING-003 Realtime delivery channel (ADR-017)
 - MESSAGING-004 Report and block
 - MESSAGING-005 Server copy purged 60 days after the booking's terminal state, suspended while a dispute is open; payload nulled, row and digest kept (Q-015, Q-021)

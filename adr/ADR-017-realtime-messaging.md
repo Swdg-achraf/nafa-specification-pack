@@ -16,6 +16,12 @@ The text-only scope of decision 6 was confirmed on 2026-12-26 (**Q-017**): **no 
 MVP**; reopening conditions and the ready-made images-only rule set are in
 `docs/06-features/messaging/q-017-attachments-decision.md`.
 
+The conversation lifecycle was filled on 2026-12-26 (**Q-016**): one thread per booking, created
+at the first message; both parties write from `PENDING_PAYMENT`; no decline and no manual close;
+read-only at the booking's terminal states and writable while a dispute is open
+(`docs/06-features/messaging/q-016-conversation-lifecycle-decision.md`). No decision of this ADR
+is reopened.
+
 ### Revision after Q-015 / Q-018 (2026-11-16) — read this before the decisions
 
 Q-015 was decided on 2026-11-16 and **revised the same day**: conversations are stored **on the
