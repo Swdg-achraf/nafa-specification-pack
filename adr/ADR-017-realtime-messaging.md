@@ -1,10 +1,14 @@
 # ADR-017 — Realtime messaging: transport, authority and delivery
 
 ## Status
-PROPOSED — 2026-11-16, **REVISED** the same day after Q-015 and Q-018. Awaiting owner acceptance.
+**ACCEPTED — 2026-12-26, by owner acceptance.** Proposed 2026-11-16, revised the same day after
+Q-015 and Q-018, and accepted on 2026-12-26 with decision 8 rewritten to the decided retention rule.
 Q-010 took the **scope** decision on 2026-11-16: messaging is in the MVP, with a realtime
 transport. This ADR decides the **transport and the authority model**, which Q-010 deliberately
-left open. No code may ship against it until it is ACCEPTED.
+left open.
+
+One question stays open beside an accepted ADR: **Q-022** (how long the digests of decision 9 are
+kept). This ADR assumes no digest retention value and no hard-coded TTL.
 
 ### Revision after Q-015 / Q-018 (2026-11-16) — read this before the decisions
 
@@ -55,7 +59,8 @@ What it does **not** prove, and must not be described as proving:
 - **Anything after a key rotation done without keeping the old key.**
 
 Consequences: the digest store grows without the payload shrinking the row count; its own retention
-is **Q-022**; and a digest of a short message is arguably personal data, which is **Q-004**.
+is **Q-022** — still open, so no TTL is assumed here and the store must let one be configured
+later; and a digest of a short message is arguably personal data, which is **Q-004**.
 The practical effect on disputes is large and belongs in Q-018's record: after the purge the server
 can no longer *produce* a conversation, but it can still *validate* the copy a party brings.
 
@@ -104,13 +109,17 @@ can no longer *produce* a conversation, but it can still *validate* the copy a p
 7. **The channel does not open without a report path.** A report action and a block action ship in
    the same slice: an open free-text channel between strangers with no recourse is not shippable.
 
-8. **Retention is not decided here.** No purge job is written before Q-015 is answered; until then
-   messages are retained indefinitely, which is the conservative default for dispute evidence.
-   Q-015 and Q-018 are analysed together in
-   `docs/06-features/messaging/q-015-q-018-retention-and-disclosure-decision.md` (PROPOSED): it
-   recommends tiered retention with a legal hold and a `purge_after` column, and a case-scoped,
-   audited snapshot at dispute opening — so this ADR's "retain indefinitely" stays true only until
-   those two answers exist.
+8. **Retention is the 60-day rule (Q-015, revised 2026-11-16).** The server deletes the body of a
+   message **60 days after the booking reaches a terminal state** (`COMPLETED`, `AUTO_COMPLETED`,
+   `CANCELLED`) — `booking_terminal_at + 60 days`, because the pack defines no "iteration". The
+   purge sets `body` to NULL and `purged_at` to the purge time, and keeps the row and the digest
+   (decision 9). An **open dispute suspends the purge until the dispute is resolved** (Q-021);
+   what happens after resolution is evidence policy and stays with Q-006. The client keeps its own
+   copy, encrypted at rest with a key issued by the application server, and chooses its lifetime:
+   no expiry by default, "never" available, clock from the last message, picker 1 day / 2 weeks /
+   3 months / 1 year / never (Q-020). Records:
+   `docs/06-features/messaging/q-015-q-018-retention-and-disclosure-decision.md` and
+   `q-020-client-retention-decision.md`.
 
 ## Consequences
 

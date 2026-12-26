@@ -26,9 +26,11 @@ transport. Q-015 and Q-018 were decided the same day; Q-015 was revised later th
   requirements of that decision, not decisions of their own.
 
 ## Transport
-`adr/ADR-017-realtime-messaging.md` — PROPOSED, revised after Q-015. The WebSocket channel,
-handshake authentication, Redis-as-signals-only, booking-derived membership, text-only scope and
-server-side sequencing all hold; only the retention decision (8) is replaced by the 60-day purge.
+`adr/ADR-017-realtime-messaging.md` — **ACCEPTED** 2026-12-26 (proposed and revised after Q-015 on
+2026-11-16). The WebSocket channel, handshake authentication, Redis-as-signals-only,
+booking-derived membership, text-only scope, server-side sequencing (decisions 1 to 7) and the
+digest (decision 9) hold; decision 8 now carries the 60-day purge, the dispute hold and the client
+retention. Digest lifetime is still open in Q-022.
 
 ## Still open
 - **Q-022** — how long the digests are kept, and what happens to them on account deletion.
