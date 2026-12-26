@@ -36,8 +36,9 @@ hold and the client retention.
 
 ## Still open
 - **Q-016** — who may open a conversation and whether the other party can refuse it.
+  Decision brief: `q-016-conversation-lifecycle-decision.md`.
 - **Q-017** — whether attachments are allowed, and their limits.
 
 Decision records: `q-010-messaging-scope-decision.md`,
-`q-015-q-018-retention-and-disclosure-decision.md` and `q-022-digest-retention-decision.md` in
-this directory.
+`q-015-q-018-retention-and-disclosure-decision.md`, `q-022-digest-retention-decision.md` and
+`q-016-conversation-lifecycle-decision.md` in this directory.
