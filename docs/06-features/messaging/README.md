@@ -15,7 +15,9 @@ transport. Q-015 and Q-018 were decided the same day; Q-015 was revised later th
   the booking reaches a terminal state (`COMPLETED`, `AUTO_COMPLETED`, `CANCELLED`);
 - an **open dispute suspends that purge until the dispute is resolved** (Q-021, decided 2026-11-16);
 - nothing is recoverable after that purge, **but the server keeps a per-message digest** so a copy
-  held by a party can still be verified later (ADR-017 decision 9);
+  held by a party can still be verified later (ADR-017 decision 9); the digest is kept **12 months
+  after the purge**, suspended while a dispute is open, and stays until that deadline when an
+  account is deleted (Q-022, decided 2026-12-26); after that, verification answers `unknown`;
 - this is **encryption at rest, not end-to-end**; the UI and the privacy policy (Q-004) must not
   claim otherwise.
 
@@ -29,13 +31,13 @@ transport. Q-015 and Q-018 were decided the same day; Q-015 was revised later th
 `adr/ADR-017-realtime-messaging.md` — **ACCEPTED** 2026-12-26 (proposed and revised after Q-015 on
 2026-11-16). The WebSocket channel, handshake authentication, Redis-as-signals-only,
 booking-derived membership, text-only scope, server-side sequencing (decisions 1 to 7) and the
-digest (decision 9) hold; decision 8 now carries the 60-day purge, the dispute hold and the client
-retention. Digest lifetime is still open in Q-022.
+digest (decision 9, retention by Q-022) hold; decision 8 now carries the 60-day purge, the dispute
+hold and the client retention.
 
 ## Still open
-- **Q-022** — how long the digests are kept, and what happens to them on account deletion.
 - **Q-016** — who may open a conversation and whether the other party can refuse it.
 - **Q-017** — whether attachments are allowed, and their limits.
 
-Decision records: `q-010-messaging-scope-decision.md` and
-`q-015-q-018-retention-and-disclosure-decision.md` in this directory.
+Decision records: `q-010-messaging-scope-decision.md`,
+`q-015-q-018-retention-and-disclosure-decision.md` and `q-022-digest-retention-decision.md` in
+this directory.

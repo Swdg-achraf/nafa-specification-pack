@@ -7,8 +7,10 @@ Q-010 took the **scope** decision on 2026-11-16: messaging is in the MVP, with a
 transport. This ADR decides the **transport and the authority model**, which Q-010 deliberately
 left open.
 
-One question stays open beside an accepted ADR: **Q-022** (how long the digests of decision 9 are
-kept). This ADR assumes no digest retention value and no hard-coded TTL.
+The digest retention left open at acceptance was answered on 2026-12-26 (**Q-022**): the digest is
+kept **12 months after the payload purge**, suspended while a dispute is open until it is resolved,
+and stays until that deadline when an account is deleted; the 12 months is a configured value
+(`docs/06-features/messaging/q-022-digest-retention-decision.md`).
 
 ### Revision after Q-015 / Q-018 (2026-11-16) — read this before the decisions
 
@@ -59,8 +61,9 @@ What it does **not** prove, and must not be described as proving:
 - **Anything after a key rotation done without keeping the old key.**
 
 Consequences: the digest store grows without the payload shrinking the row count; its own retention
-is **Q-022** — still open, so no TTL is assumed here and the store must let one be configured
-later; and a digest of a short message is arguably personal data, which is **Q-004**.
+is **Q-022** (decided 2026-12-26: 12 months after the purge, held by an open dispute, kept on
+account deletion until the deadline; a configured value, not a constant); and a digest of a short
+message is arguably personal data, which is **Q-004**.
 The practical effect on disputes is large and belongs in Q-018's record: after the purge the server
 can no longer *produce* a conversation, but it can still *validate* the copy a party brings.
 

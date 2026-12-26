@@ -25,7 +25,7 @@ Only unresolved decisions belong here. A coding agent must not invent answers. S
 | Q-019 | Messaging / Storage | Does the application server keep an encrypted copy of conversations (escrow of ciphertext and keys), or does only the device hold them? | DECIDED 2026-11-16 — **the server holds a copy** for 60 days after the end of the iteration, so dispute access is server-mediated and recovery is possible inside that window, and impossible after it | Schema v1.2 returns with conversation/message tables; the storage ADR can be finalised |
 | Q-020 | Messaging | What is the default local retention period, which values may the user pick, and may expiry be disabled? | DECIDED 2026-11-16 — **no expiry by default**, "never" available (and the default), **clock from the last message of the thread**. Picker: 1 day, 2 weeks, 3 months, 1 year, never. Record: `docs/06-features/messaging/q-020-client-retention-decision.md` | Client retention UI (`MESSAGING-006`); no server schema or migration |
 | Q-021 | Messaging / Disputes | Does opening a dispute suspend the 60-day server deletion of the disputed conversation? | DECIDED 2026-11-16 — **yes**: an open dispute suspends the server purge **until the dispute is resolved**. The period *after* resolution (deletion at once, or a fresh window) is evidence policy and stays with Q-006 | The purge job implements a hold keyed on the case state; a case can no longer lose its server copy mid-flight |
-| Q-022 | Messaging / Legal | How long are message digests retained after the payload purge, and do they survive account deletion? | OPEN — opened by the digest decision of 2026-11-16: digests exist precisely to outlive the content, so a shorter lifetime would defeat them, and an unbounded one keeps a pseudonymous record of everything ever said | Digest store growth, account-deletion behaviour, Q-004 (a digest of a short message can be personal data) |
+| Q-022 | Messaging / Legal | How long are message digests retained after the payload purge, and do they survive account deletion? | DECIDED 2026-12-26 — **the digest is kept 12 months after the payload purge**; an **open dispute suspends that deletion until the dispute is resolved** (same hold as Q-021); after the deadline the digest is deleted and verification answers `unknown`, never `mismatch`. **Account deletion:** the digests stay until their normal deadline; a verification result never names an author. 12 months is a configured value, not a code constant. Record: `docs/06-features/messaging/q-022-digest-retention-decision.md` | Digest store growth, account-deletion behaviour, Q-004 (a digest of a short message can be personal data) |
 
 ## Q-013 — how the decision is taken
 
@@ -74,7 +74,7 @@ order of `NAFA_plan_mise_en_oeuvre.xlsx`, not invented commitments.
 | Q-019 | — (decided) | — |
 | Q-020 | — (decided) | — |
 | Q-021 | — (decided) | — |
-| Q-022 | the digest store retention | writing the purged-payload schema and the digest TTL |
+| Q-022 | — (decided) | — |
 
 Note on Q-014: it is the **Keycloak / PostgreSQL identity split**, not the commission. The
 commission *representation* is amendment A3 of Q-013 (§9.4–§9.5): nullable snapshot columns on

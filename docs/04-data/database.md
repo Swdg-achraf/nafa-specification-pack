@@ -34,7 +34,9 @@ server. The server deletes its copy **60 days after the booking reaches a termin
 (`purge_after`), which is therefore the longest a late dispute can rely on it; an **open dispute
 suspends the purge until it is resolved** (Q-021). The purge does **not** delete the row: it sets
 `body` to NULL and `purged_at`, and keeps `body_digest` and `digest_key_version`, so a copy a party
-holds can still be verified. How long those rows are kept is Q-022. Dispute access is limited to an
+holds can still be verified. Those rows are kept 12 months after the purge, suspended while a
+dispute is open, and stay until that deadline when an account is deleted (Q-022, decided
+2026-12-26); the message row carries `digest_purge_after`. Dispute access is limited to an
 open case (Q-018). Details:
 `../06-features/messaging/q-015-q-018-retention-and-disclosure-decision.md`. The legal floors and
 periods stay with Q-004.

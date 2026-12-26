@@ -78,7 +78,7 @@
 - MESSAGING-005 Server copy purged 60 days after the booking's terminal state, suspended while a dispute is open; payload nulled, row and digest kept (Q-015, Q-021)
 - MESSAGING-006 Client copy: encrypted at rest, server-issued key, user-chosen retention — default no expiry, "never" available, clock from the last message (Q-015, Q-020)
 - MESSAGING-007 Dispute-only access for support and administrators (Q-018)
-- MESSAGING-009 Per-message digest and verification endpoint, integrity only (ADR-017 decision 9; retention: Q-022)
+- MESSAGING-009 Per-message digest and verification endpoint, integrity only; digest kept 12 months after the purge, suspended while a dispute is open, kept until that deadline on account deletion; `unknown`, never `mismatch`, for a deleted digest (ADR-017 decision 9; Q-022)
 - MESSAGING-008 Recovery while the server copy lives, nothing after the purge (Q-019 closed)
 
 ## EPIC-ADMIN — Administration

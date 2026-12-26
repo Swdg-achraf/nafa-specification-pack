@@ -74,8 +74,10 @@ What it changes here:
   the party.
 - **A keyed digest is mandatory**: a bare hash of a two-word message is reversible by guessing, so a
   leaked digest table would disclose the conversations it was supposed to protect.
-- **How long the digests themselves are kept is Q-022**, and whether a digest of a short message is
-  personal data is Q-004.
+- **How long the digests themselves are kept was opened as Q-022 and decided on 2026-12-26**:
+  kept 12 months after the purge, suspended while a dispute is open until it is resolved, kept
+  until that deadline on account deletion (`q-022-digest-retention-decision.md`). Whether a digest
+  of a short message is personal data is Q-004.
 
 ---
 
