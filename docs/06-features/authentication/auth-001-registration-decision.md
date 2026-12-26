@@ -116,6 +116,9 @@ number is the cheapest way to launder trust in a marketplace that holds money in
 number comes back with no dispute history while the old row keeps the financial trail. Support-led
 reactivation is affordable at MVP volumes and needs no schema change. Option B is rejected for that
 reason, not for effort. Option C is where this must land once the regulatory answer (Q-004) exists.
+**Q-004 was decided on 2026-12-26**: option A stays for v1, and option C (anonymisation with a
+salted `phone_hash`) is the target once the Burkina Faso legal note confirms it
+(`docs/04-data/q-004-regulatory-privacy-decision.md`).
 
 Operational consequence: support needs a documented reactivation procedure (identity check, then
 `deleted_at = NULL`). It is administrative work, not an endpoint, until Q-012 fixes the admin matrix.

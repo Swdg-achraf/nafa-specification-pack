@@ -82,6 +82,20 @@
 - MESSAGING-008 Recovery while the server copy lives, nothing after the purge (Q-019 closed)
 - Attachments: **out of the MVP** — text only, no file in a thread (Q-017, decided 2026-12-26; ADR-017 decision 6). No story until the reopening conditions are met (`docs/06-features/messaging/q-017-attachments-decision.md` §0)
 
+## Compliance gates — Q-004 (decided 2026-12-26)
+Governing framework: Burkina Faso law 037-2026/ALP and ARCOD. The nine controls of the Q-004 brief
+(`docs/04-data/q-004-regulatory-privacy-decision.md` §0) are launch gates of the MVP:
+- Processing register — one entry per purpose, with basis, retention and recipients
+- ARCOD formalities before go-live — declarations, transfer authorisation, profiling/AI authorisation or opinion (Trust Score V1, AI-assisted dispute processing)
+- Impact assessment before enabling the Trust Score V1 and the AI-assisted dispute processing
+- DPO designation decision — designated or not, and why
+- Breach notification runbook and register — ARCOD within 48 hours; users when the risk is high
+- Data-subject rights path — 2 months at most, including contestation of automated reasoning
+- Processor contracts — confidentiality, security, reversibility, sub-processor list
+- Human validation of automated outcomes; Trust Score reasoning explicable and contestable
+- Consent and legal-basis wording per purpose
+- Legal note (Burkina Faso counsel) — commissioned, production-launch gate
+
 ## EPIC-ADMIN — Administration
 - ADMIN-001 Provider/user moderation
 - ADMIN-002 Verification management

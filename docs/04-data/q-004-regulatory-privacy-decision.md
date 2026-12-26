@@ -1,10 +1,45 @@
 # Q-004 — Burkina Faso regulatory and privacy obligations for NAFA: decision brief
 
-**Status:** DECISION REQUESTED — 2026-12-26 (this brief is not a decision, and it is not legal advice)
+**Status:** DECIDED 2026-12-26 — all recommendations are adopted; see §0. This brief is not legal advice.
 **Owner:** product owner, with a Burkina Faso legal counsel.
 **Bounded by:** Q-003 (KYC/KYB level), Q-006 (dispute evidence), Q-015 / Q-021 / Q-022
 (retention, decided), Q-008 (hosting provider and region), Q-001 / Q-002 (payment provider and
 escrow), Q-010 and Q-017 (messaging: text only), AUTH-001 (account deletion), ADR-008, ADR-017.
+
+---
+
+## 0. Outcome — DECIDED 2026-12-26
+
+All recommendations are adopted:
+
+- **Entity and local presence — C:** the build and the specs stay **entity-neutral**; the operating
+  entity and any local representative are decided **with counsel before production launch**, before
+  contracts and ARCOD filings.
+- **Hosting and transfers — A:** **hosting outside Burkina Faso is allowed** (subject to Q-008),
+  with an **ARCOD prior authorisation** for the transfer as a launch gate, confidentiality and
+  reversibility clauses and encryption; no sensitive data and no identifying health data go
+  abroad.
+- **Retention and deletion — A:** the pack's numbers are confirmed as **configured defaults,
+  pending the legal note**: active thread 24 months after the last message; server purge at
+  `booking_terminal_at + 60 days` with a dispute hold (Q-015, Q-021); digest 12 months after the
+  purge (Q-022); access audit at least 12 months; account deletion per AUTH-001 (option A for v1,
+  anonymisation with salted `phone_hash` — option C — as the target once counsel confirms);
+  financial and accounting records per the accounting rule counsel confirms, never routinely
+  deleted.
+- **Controls before go-live — A:** the nine controls of §1.6 are **launch gates of the MVP**:
+  processing register; ARCOD formalities (declarations, transfer authorisation, profiling/AI
+  authorisation or opinion for the Trust Score V1 and the AI-assisted dispute processing); impact
+  assessment before enabling them; DPO designation decision; breach notification runbook and
+  register (48 hours); data-subject rights path (2 months at most, including contestation of
+  automated reasoning); processor contracts; human validation of automated outcomes; consent and
+  legal-basis wording.
+- **Legal note — commissioned:** a Burkina Faso legal note is the written answer to Q-004 and a
+  production-launch gate; it must confirm the entry-into-force calendar, the ARCOD procedure and
+  every point marked "to confirm" in this brief.
+- Nothing here is legal advice: the brief compiles public sources dated 2026-12-26; counsel
+  confirms before launch.
+
+The rest of this brief is kept as the record of what was weighed.
 
 ---
 

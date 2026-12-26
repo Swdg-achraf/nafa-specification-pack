@@ -7,7 +7,7 @@ Only unresolved decisions belong here. A coding agent must not invent answers. S
 | Q-001 | Payment | Which Mobile Money provider(s) are contractually available for the MVP? | OPEN | Provider adapter implementation |
 | Q-002 | Payment / Escrow | What exact escrow/fund-holding mechanism is legally and contractually supported by the selected provider(s)? | OPEN | Live money movement and escrow activation |
 | Q-003 | Compliance | What KYC/KYB level is required for each provider category and which party performs verification? | OPEN | Identity / Providers / Trust |
-| Q-004 | Compliance | Which Burkina Faso regulatory and privacy obligations apply to NAFA's operating entity and data flows? | OPEN — decision brief (2026-12-26): `docs/04-data/q-004-regulatory-privacy-decision.md` | Data governance / production launch |
+| Q-004 | Compliance | Which Burkina Faso regulatory and privacy obligations apply to NAFA's operating entity and data flows? | DECIDED 2026-12-26 — governing framework: **law 037-2026/ALP and ARCOD** (replacing law 001-2021/AN and the CIL). **Entity (C):** build entity-neutral, decide with counsel before launch. **Hosting (A):** abroad allowed, with **ARCOD prior authorisation** for the transfer as a launch gate; no sensitive or identifying health data abroad. **Retention (A):** the pack's numbers confirmed as configured defaults pending the legal note (thread 24 months after the last message; purge at `booking_terminal_at + 60 days` with dispute hold; digest 12 months after purge; access audit ≥ 12 months; account deletion AUTH-001 option A, anonymisation + `phone_hash` as target once counsel confirms). **Controls (A):** the nine controls are launch gates of the MVP. **Legal note: commissioned** (launch gate). Record: `docs/04-data/q-004-regulatory-privacy-decision.md` | Data governance / production launch; the legal note and the nine controls are launch gates |
 | Q-005 | Trust | The Trust Score V1 approach has been accepted; what operational thresholds, review cadence and policy actions require final product approval? | OPEN | Trust configuration and moderation policy; must not block core module scaffolding |
 | Q-006 | Disputes | The V1 workflow uses AI-assisted case processing with human validation for unclear/complex cases. What evidence-retention policy, reviewer authority matrix and escalation SLA will apply? | OPEN | Dispute operations and production policy |
 | Q-007 | Commission | What is the initial NAFA commission model and when is it calculated/collected? | OPEN (representation decided 2026-11-12: booking snapshot + ledger, see Q-013 §9.5; the rate source, collection moment and refund treatment remain open) | Payment / business model |
@@ -57,7 +57,7 @@ order of `NAFA_plan_mise_en_oeuvre.xlsx`, not invented commitments.
 | Q-001 | P7-03, P7-04, P7-05 | starting any payment initiation work |
 | Q-002 | P7-07, P7-08, P7-09, P7-10 | starting escrow |
 | Q-003 | P3-07 (evidence collection only), P9-04 | onboarding a real provider |
-| Q-004 | P9-04, retention/anonymisation policy | any production launch |
+| Q-004 | — (decided; the legal note and the nine controls are launch gates) | — |
 | Q-005 | P5-04 (threshold value), P8-01 (weights) | enabling the reputation filter |
 | Q-006 | P7-09, P8-03, P8-04 | opening the first dispute |
 | Q-007 | P3-03 (commission part only), P7-10 | computing a payout or a refund |

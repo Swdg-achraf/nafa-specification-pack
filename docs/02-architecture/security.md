@@ -27,3 +27,26 @@ Collect the minimum data required. Distinguish public service area from precise 
 ## Audit
 
 Record actor, action, target, timestamp, correlation ID and relevant before/after state references for critical actions. Audit data must be append-oriented and access-controlled. Do not use logs as the only audit record.
+
+## Privacy and compliance (Q-004, decided 2026-12-26)
+
+The governing framework is Burkina Faso **law 037-2026/ALP** and its regulator **ARCOD**. These
+controls are launch gates (Q-004 brief, `docs/04-data/q-004-regulatory-privacy-decision.md` §0):
+
+- **Processing register** — one entry per purpose (account, booking, payment, messaging, trust
+  score, reviews, dispute, audit/security, fraud), with basis, retention and recipients.
+- **Breach notification** — detect and qualify an incident, notify ARCOD **within 48 hours** of
+  discovery when rights or freedoms may be at risk, inform users when the risk is high, and keep a
+  breach register.
+- **Data-subject rights** — a documented path for access, rectification, deletion, portability
+  where applicable and **contestation of automated reasoning**; answer **within two months at
+  most**; pass corrections on to recipients.
+- **Impact assessment** before enabling the Trust Score V1 and the AI-assisted dispute processing;
+  **DPO designation** recorded as a decision (designated or not, and why).
+- **Consent and legal-basis wording** per purpose; processor contracts with confidentiality,
+  security, reversibility and a sub-processor list.
+- **Human validation** of automated outcomes (already the dispute rule); the Trust Score reasoning
+  stays explicable and contestable.
+- **Transfers abroad** — ARCOD prior authorisation, encryption at rest and in transit, no sensitive
+  data and no identifying health data leave Burkina Faso. The operating entity stays neutral until
+  counsel decides it.

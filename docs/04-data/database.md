@@ -38,5 +38,20 @@ holds can still be verified. Those rows are kept 12 months after the purge, susp
 dispute is open, and stay until that deadline when an account is deleted (Q-022, decided
 2026-12-26); the message row carries `digest_purge_after`. Dispute access is limited to an
 open case (Q-018). Details:
-`../06-features/messaging/q-015-q-018-retention-and-disclosure-decision.md`. The legal floors and
-periods stay with Q-004 (decision brief: `q-004-regulatory-privacy-decision.md`).
+`../06-features/messaging/q-015-q-018-retention-and-disclosure-decision.md`. The legal floors and periods stay with Q-004 (decision brief: `q-004-regulatory-privacy-decision.md`).
+
+### Retention defaults (Q-004, decided 2026-12-26)
+
+Confirmed as **configured defaults pending the Burkina Faso legal note**; every value is
+configuration, not a migration constant, so the legal note can change it without a schema change.
+
+| Data | Default | Rule |
+|---|---|---|
+| Message body | Purged `booking_terminal_at + 60 days` after the booking reaches a terminal state | Held while a dispute is open (Q-021); row and digest kept (Q-015) |
+| Message digest | Purged 12 months after the body purge | Held while a dispute is open (Q-022); a missing digest answers `unknown`, never `mismatch` |
+| Active thread | 24 months after the last message | Proposal of the Q-015/Q-018 brief, confirmed as a default |
+| Access audit | At least 12 months | Must exceed the dispute window |
+| Account deletion | AUTH-001 option A for v1; anonymisation with salted `phone_hash` (option C) as the target once counsel confirms | No routine hard delete of financial records |
+| Financial and accounting records | Per the accounting rule counsel confirms | Never routinely deleted |
+| Attachments | None in the MVP | Q-017 decided |
+| Dispute evidence | Per Q-006 (open) | Evidence policy still open |
