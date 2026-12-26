@@ -39,4 +39,4 @@ dispute is open, and stay until that deadline when an account is deleted (Q-022,
 2026-12-26); the message row carries `digest_purge_after`. Dispute access is limited to an
 open case (Q-018). Details:
 `../06-features/messaging/q-015-q-018-retention-and-disclosure-decision.md`. The legal floors and
-periods stay with Q-004.
+periods stay with Q-004 (decision brief: `q-004-regulatory-privacy-decision.md`).
